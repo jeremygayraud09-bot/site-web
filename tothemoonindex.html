@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ToTheMoonFK – Trading Professionnel</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050A14;
+    --bg2: #080F1E;
+    --bg3: #0D1628;
+    --green: #00E59B;
+    --green2: #00B87A;
+    --blue: #1A6EFF;
+    --blue2: #0A3FCC;
+    --gold: #C9A84C;
+    --text: #E8F0FF;
+    --muted: #6A7A99;
+    --border: rgba(26,110,255,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── STARS BACKGROUND ── */
+  #stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 48px;
+    background: rgba(5,10,20,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nav-logo img {
+    height: 44px;
+    filter: drop-shadow(0 0 12px rgba(0,229,155,0.5));
+  }
+
+  .nav-logo span {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #00E59B, #1A6EFF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 1px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--green); }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--green), var(--blue));
+    color: #fff !important;
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-weight: 600 !important;
+    letter-spacing: 0.5px;
+    transition: opacity 0.2s, transform 0.2s !important;
+  }
+  .nav-cta:hover { opacity: 0.85; transform: translateY(-1px); color: #fff !important; }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    z-index: 1;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,229,155,0.1);
+    border: 1px solid rgba(0,229,155,0.3);
+    color: var(--green);
+    padding: 6px 18px;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .hero-badge span { width: 6px; height: 6px; background: var(--green); border-radius: 50%; animation: pulse 1.5s infinite; }
+
+  .hero-logo {
+    width: 160px;
+    margin-bottom: 28px;
+    animation: floatLogo 3s ease-in-out infinite, fadeUp 0.9s ease both 0.1s;
+    filter: drop-shadow(0 0 30px rgba(0,229,155,0.4)) drop-shadow(0 0 60px rgba(26,110,255,0.3));
+  }
+
+  .hero-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    animation: fadeUp 0.9s ease both 0.2s;
+  }
+
+  .hero-title .line1 {
+    display: block;
+    background: linear-gradient(90deg, #fff 0%, #E8F0FF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-title .line2 {
+    display: block;
+    background: linear-gradient(90deg, #00E59B, #1A6EFF, #00E59B);
+    background-size: 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s linear infinite;
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 540px;
+    line-height: 1.7;
+    margin-bottom: 44px;
+    animation: fadeUp 0.9s ease both 0.3s;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.9s ease both 0.4s;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--green), var(--blue));
+    color: #fff;
+    padding: 15px 36px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 24px rgba(0,229,155,0.3);
+  }
+
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,229,155,0.45); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    padding: 15px 36px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--green); background: rgba(0,229,155,0.06); }
+
+  /* ── TICKER ── */
+  .ticker-wrap {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: rgba(13,22,40,0.9);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+    z-index: 1;
+  }
+
+  .ticker {
+    display: flex;
+    gap: 0;
+    animation: tickerMove 30s linear infinite;
+    width: max-content;
+  }
+
+  .ticker-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 36px;
+    white-space: nowrap;
+    font-size: 0.82rem;
+    font-weight: 500;
+    border-right: 1px solid var(--border);
+  }
+
+  .ticker-item .sym { color: var(--text); font-weight: 700; font-family: 'Orbitron', sans-serif; font-size: 0.75rem; }
+  .ticker-item .price { color: var(--muted); }
+  .ticker-item .chg.up { color: var(--green); }
+  .ticker-item .chg.down { color: #FF4D6A; }
+
+  /* ── CHART SECTION ── */
+  #chart-section {
+    position: relative;
+    z-index: 1;
+    padding: 100px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.6rem);
+    font-weight: 700;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .section-sub {
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 60px;
+  }
+
+  .chart-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .chart-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--green), var(--blue));
+  }
+
+  .chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .chart-pair { font-family: 'Orbitron', sans-serif; font-size: 1.1rem; font-weight: 700; }
+  .chart-price { font-size: 2rem; font-weight: 700; color: var(--green); }
+  .chart-chg { font-size: 0.85rem; color: var(--green); }
+
+  .chart-tabs { display: flex; gap: 8px; }
+  .chart-tab {
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+  .chart-tab.active { background: var(--green); color: #000; border-color: var(--green); }
+
+  #tradingChart { width: 100%; height: 280px; }
+
+  /* ── SERVICES ── */
+  #services {
+    position: relative;
+    z-index: 1;
+    padding: 100px 48px;
+    background: linear-gradient(180deg, transparent, var(--bg2) 30%, var(--bg2) 70%, transparent);
+  }
+
+  .services-inner { max-width: 1200px; margin: 0 auto; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-top: 0;
+  }
+
+  .service-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+
+  .service-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(0,229,155,0.08) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .service-card:hover { transform: translateY(-6px); border-color: rgba(0,229,155,0.4); box-shadow: 0 12px 40px rgba(0,229,155,0.1); }
+  .service-card:hover::after { opacity: 1; }
+
+  .service-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .service-icon.green { background: rgba(0,229,155,0.12); }
+  .service-icon.blue { background: rgba(26,110,255,0.12); }
+  .service-icon.gold { background: rgba(201,168,76,0.12); }
+  .service-icon.purple { background: rgba(150,80,255,0.12); }
+  .service-icon.red { background: rgba(255,77,106,0.12); }
+  .service-icon.cyan { background: rgba(0,200,255,0.12); }
+
+  .service-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .service-desc {
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+  }
+
+  .service-tag {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 4px 14px;
+    border-radius: 100px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .tag-green { background: rgba(0,229,155,0.12); color: var(--green); }
+  .tag-blue { background: rgba(26,110,255,0.12); color: var(--blue); }
+  .tag-gold { background: rgba(201,168,76,0.12); color: var(--gold); }
+
+  /* ── STATS ── */
+  #stats {
+    position: relative;
+    z-index: 1;
+    padding: 80px 48px;
+  }
+
+  .stats-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .stat-box {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-box::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--green), var(--blue));
+  }
+
+  .stat-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.6rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--green), var(--blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── WHY US ── */
+  #why {
+    position: relative;
+    z-index: 1;
+    padding: 100px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .why-list { list-style: none; display: flex; flex-direction: column; gap: 20px; }
+
+  .why-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    transition: border-color 0.3s, background 0.3s;
+    cursor: default;
+  }
+
+  .why-item:hover {
+    border-color: var(--border);
+    background: var(--bg3);
+  }
+
+  .why-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+
+  .why-item h4 {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+  }
+
+  .why-item p { color: var(--muted); font-size: 0.85rem; line-height: 1.6; }
+
+  .why-visual {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    position: relative;
+  }
+
+  .why-visual::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 20px; right: 20px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--green), var(--blue), transparent);
+  }
+
+  .mini-chart { width: 100%; height: 180px; margin-bottom: 24px; }
+
+  .pnl-rows { display: flex; flex-direction: column; gap: 12px; }
+
+  .pnl-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background: var(--bg2);
+    border-radius: 8px;
+    font-size: 0.82rem;
+  }
+
+  .pnl-row .sym { font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 0.75rem; }
+  .pnl-row .val.up { color: var(--green); font-weight: 600; }
+  .pnl-row .val.dn { color: #FF4D6A; font-weight: 600; }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials {
+    position: relative;
+    z-index: 1;
+    padding: 100px 48px;
+    background: linear-gradient(180deg, transparent, var(--bg2) 20%, var(--bg2) 80%, transparent);
+  }
+
+  .testi-inner { max-width: 1100px; margin: 0 auto; }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+  .testi-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    transition: transform 0.3s;
+  }
+
+  .testi-card:hover { transform: translateY(-4px); }
+
+  .testi-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 16px; letter-spacing: 2px; }
+
+  .testi-text {
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.7;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+
+  .testi-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .testi-name { font-weight: 600; font-size: 0.88rem; }
+  .testi-role { color: var(--muted); font-size: 0.78rem; }
+
+  /* ── CTA SECTION ── */
+  #cta {
+    position: relative;
+    z-index: 1;
+    padding: 100px 48px;
+    text-align: center;
+  }
+
+  .cta-box {
+    max-width: 700px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, rgba(0,229,155,0.08), rgba(26,110,255,0.08));
+    border: 1px solid rgba(0,229,155,0.2);
+    border-radius: 24px;
+    padding: 72px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-box::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(0,229,155,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-box h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 900;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .cta-box p {
+    color: var(--muted);
+    margin-bottom: 40px;
+    line-height: 1.7;
+    position: relative;
+  }
+
+  .cta-box .btn-primary { position: relative; font-size: 1rem; padding: 18px 48px; }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 48px;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .footer-logo { display: flex; align-items: center; gap: 12px; }
+  .footer-logo img { height: 36px; filter: drop-shadow(0 0 8px rgba(0,229,155,0.4)); }
+  .footer-logo span {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #00E59B, #1A6EFF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .footer-links { display: flex; gap: 28px; }
+  .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--green); }
+
+  .footer-copy { color: var(--muted); font-size: 0.78rem; }
+
+  .social-links { display: flex; gap: 12px; }
+  .social-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .social-btn:hover { border-color: var(--green); background: rgba(0,229,155,0.1); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes floatLogo {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-14px) rotate(2deg); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  @keyframes tickerMove {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  @keyframes drawLine {
+    from { stroke-dashoffset: 1000; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    #hero, #chart-section, #services, #stats, #why, #testimonials, #cta, footer { padding-left: 20px; padding-right: 20px; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .why-grid { grid-template-columns: 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .footer-inner { flex-direction: column; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- STARS CANVAS -->
+<canvas id="stars"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <img src="/mnt/user-data/uploads/IMG_3133.jpeg" alt="ToTheMoonFK">
+    <span>ToTheMoonFK</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Pourquoi nous</a></li>
+    <li><a href="#stats">Résultats</a></li>
+    <li><a href="#testimonials">Avis</a></li>
+    <li><a href="#cta" class="nav-cta">Rejoindre</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-badge"><span></span> Signaux Live · Forex · Crypto · Indices</div>
+  <img class="hero-logo" src="/mnt/user-data/uploads/IMG_3133.jpeg" alt="ToTheMoonFK Logo">
+  <h1 class="hero-title">
+    <span class="line1">Tradez comme</span>
+    <span class="line2">les Pros</span>
+  </h1>
+  <p class="hero-sub">Signaux de haute précision, mentoring personnalisé et stratégies éprouvées pour propulser votre trading vers la lune.</p>
+  <div class="hero-btns">
+    <a href="#services" class="btn-primary">🚀 Découvrir nos services</a>
+    <a href="#cta" class="btn-outline">Rejoindre la communauté</a>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker" id="ticker"></div>
+</div>
+
+<!-- CHART SECTION -->
+<section id="chart-section">
+  <div class="reveal">
+    <p class="section-label">Performance en temps réel</p>
+    <h2 class="section-title">Analyse de<br>Marché Live</h2>
+    <p class="section-sub">Suivez les marchés en direct. Nos traders analysent 24h/24 pour vous fournir les meilleures opportunités.</p>
+  </div>
+  <div class="chart-card reveal">
+    <div class="chart-header">
+      <div>
+        <div class="chart-pair">XAU/USD</div>
+        <div class="chart-price" id="livePrice">2 341.85</div>
+        <div class="chart-chg">▲ +1.42% aujourd'hui</div></div>
+<div class="chart-tabs">
+        <button class="chart-tab active" onclick="setTab(this,'1H')">1H</button>
+        <button class="chart-tab" onclick="setTab(this,'4H')">4H</button>
+        <button class="chart-tab" onclick="setTab(this,'1D')">1D</button>
+        <button class="chart-tab" onclick="setTab(this,'1W')">1W</button>
+      </div>
+    </div>
+    <canvas id="tradingChart"></canvas>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-inner">
+    <div class="reveal">
+      <p class="section-label">Ce que nous offrons</p>
+      <h2 class="section-title">Nos Services</h2>
+      <p class="section-sub">Des solutions complètes pour tous les niveaux de traders — du débutant au professionnel confirmé.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon green">📡</div>
+        <h3 class="service-title">Signaux Premium</h3>
+        <p class="service-desc">Recevez des signaux de trading précis sur Forex, Crypto et Indices avec entrées, TP et SL définis. Taux de réussite moyen de 78%.</p>
+        <span class="service-tag tag-green">Forex · Crypto · Indices</span>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon blue">🎓</div>
+        <h3 class="service-title">Mentoring Personnalisé</h3>
+        <p class="service-desc">Accompagnement 1-on-1 avec un trader expérimenté. Analysez vos trades, corrigez vos erreurs et progressez rapidement.</p>
+        <span class="service-tag tag-blue">Sessions privées</span>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon gold">📊</div>
+        <h3 class="service-title">Analyses Techniques</h3>
+        <p class="service-desc">Analyses quotidiennes approfondies des paires majeures. Identification des zones clés, patterns et opportunités du marché.</p>
+        <span class="service-tag tag-gold">Analyse Pro</span>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon purple">🧠</div>
+        <h3 class="service-title">Formation Trading</h3>
+        <p class="service-desc">Programme complet de A à Z : lecture des chandeliers, gestion du risque, psychologie du trading et stratégies avancées.</p>
+        <span class="service-tag tag-blue">Débutant → Expert</span>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon red">⚡</div>
+        <h3 class="service-title">Alertes Flash</h3>
+        <p class="service-desc">Notifications instantanées sur événements macro-économiques, NFP, BCE, Fed — anticipez les mouvements avant qu'ils arrivent.</p>
+        <span class="service-tag tag-green">Temps réel</span>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon cyan">👥</div>
+        <h3 class="service-title">Communauté VIP</h3>
+        <p class="service-desc">Accès à notre groupe privé de traders. Partagez, apprenez et progressez ensemble avec des centaines de membres actifs.</p>
+        <span class="service-tag tag-blue">Discord · Telegram</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-inner">
+    <div class="stat-box reveal">
+      <div class="stat-num" data-target="1200">0</div>
+      <div class="stat-label">Membres Actifs</div>
+    </div>
+    <div class="stat-box reveal">
+      <div class="stat-num" data-target="78" data-suffix="%">0</div>
+      <div class="stat-label">Taux de Précision</div>
+    </div>
+    <div class="stat-box reveal">
+      <div class="stat-num" data-target="3500">0</div>
+      <div class="stat-label">Signaux Envoyés</div>
+    </div>
+    <div class="stat-box reveal">
+      <div class="stat-num" data-target="24" data-suffix="h">0</div>
+      <div class="stat-label">Support / Jour</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="why-grid reveal">
+    <div>
+      <p class="section-label">Pourquoi nous choisir</p>
+      <h2 class="section-title">L'Avantage<br>ToTheMoonFK</h2>
+      <p class="section-sub" style="margin-bottom: 40px;">Nous ne vendons pas des rêves — nous livrons des résultats. Voici ce qui nous distingue.</p>
+      <ul class="why-list">
+        <li class="why-item">
+          <div class="why-icon">🎯</div>
+          <div>
+            <h4>Précision chirurgicale</h4>
+            <p>Chaque signal est analysé sous plusieurs timeframes avant envoi. Aucune prise de risque inconsidérée.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <div class="why-icon">🔒</div>
+          <div>
+            <h4>Gestion du risque stricte</h4>
+            <p>Risk/reward minimum de 1:2 sur chaque position. Votre capital est notre priorité absolue.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <div class="why-icon">⚡</div>
+          <div>
+            <h4>Réactivité maximale</h4>
+            <p>Signaux envoyés en moins de 2 minutes après identification de l'opportunité. Jamais en retard.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <div class="why-icon">🌍</div>
+          <div>
+            <h4>Marchés multiples</h4>
+            <p>Forex, Crypto, Or, Indices boursiers — diversifiez vos opportunités sur tous les marchés mondiaux.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="why-visual reveal">
+      <canvas class="mini-chart" id="miniChart"></canvas>
+      <div class="pnl-rows">
+        <div class="pnl-row">
+          <span class="sym">EUR/USD</span>
+          <span style="color:var(--muted);font-size:0.78rem;">BUY · 1.0842</span>
+          <span class="val up">+$347</span>
+        </div>
+        <div class="pnl-row">
+          <span class="sym">XAU/USD</span>
+          <span style="color:var(--muted);font-size:0.78rem;">BUY · 2289.40</span>
+          <span class="val up">+$892</span>
+        </div>
+        <div class="pnl-row">
+          <span class="sym">BTC/USD</span>
+          <span style="color:var(--muted);font-size:0.78rem;">SELL · 67,420</span>
+          <span class="val up">+$1,240</span>
+        </div>
+        <div class="pnl-row">
+          <span class="sym">NAS100</span>
+          <span style="color:var(--muted);font-size:0.78rem;">BUY · 18,340</span>
+          <span class="val dn">-$120</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testi-inner">
+    <div class="reveal" style="text-align:center">
+      <p class="section-label">Témoignages</p>
+      <h2 class="section-title">Ils nous font confiance</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Depuis que j'ai rejoint ToTheMoonFK, mes résultats ont explosé. Les signaux sont précis et le suivi est incroyable. +340% en 6 mois."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:rgba(0,229,155,0.15);color:var(--green)">KD</div>
+          <div>
+            <div class="testi-name">Kofi D.</div>
+            <div class="testi-role">Trader Forex, Abidjan</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"La formation est complète et le groupe VIP est actif 24/7. J'ai appris plus en 2 mois qu'en 2 ans seul. Le mentoring vaut chaque centime."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:rgba(26,110,255,0.15);color:var(--blue)">AM</div>
+          <div>
+            <div class="testi-name">Aminata M.</div>
+            <div class="testi-role">Investisseuse, Dakar</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Signaux ultra-précis, analyses détaillées et support réactif. Je ne cherche plus ailleurs. ToTheMoonFK c'est sérieux et professionnel."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:rgba(201,168,76,0.15);color:var(--gold)">JB</div>
+          <div>
+            <div class="testi-name">Jean-Baptiste K.</div>
+            <div class="testi-role">Day Trader, Paris</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-box reveal">
+    <h2>Prêt à décoller ? 🚀</h2>
+    <p>Rejoignez des centaines de traders qui font confiance à ToTheMoonFK pour naviguer les marchés financiers avec confiance et précision.</p>
+    <a href="#" class="btn-primary">Rejoindre la communauté VIP</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <img src="/mnt/user-data/uploads/IMG_3133.jpeg" alt="Logo">
+      <span>ToTheMoonFK</span>
+    </div>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#why">À propos</a>
+      <a href="#stats">Résultats</a>
+      <a href="#testimonials">Avis</a>
+      <a href="#">Mentions légales</a>
+    </div>
+    <div class="social-links">
+      <a class="social-btn" href="#" title="Telegram">✈</a>
+      <a class="social-btn" href="#" title="Instagram">📷</a>
+      <a class="social-btn" href="#" title="Discord">🎮</a>
+      <a class="social-btn" href="#" title="WhatsApp">💬</a>
+    </div>
+    <div class="footer-copy">© 2025 ToTheMoonFK. Trading implique des risques. Performez responsablement.</div>
+  </div>
+</footer>
+
+<script>
+// ── STARS ──
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+let stars = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+function initStars() {
+  stars = [];
+  for (let i = 0; i < 180; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.5 + 0.2,
+      alpha: Math.random(),
+      speed: Math.random() * 0.3 + 0.05,
+      dir: Math.random() * Math.PI * 2
+    });
+  }
+}
+function animateStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  stars.forEach(s => {
+    s.alpha += (Math.random() - 0.5) * 0.02;
+    s.alpha = Math.max(0.1, Math.min(0.9, s.alpha));
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(200,220,255,${s.alpha})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(animateStars);
+}
+
+resizeCanvas(); initStars(); animateStars();
+window.addEventListener('resize', () => { resizeCanvas(); initStars(); });
+
+// ── TICKER ──
+const tickerData = [
+  { sym: 'EUR/USD', price: '1.0847', chg: '+0.12%', up: true },
+  { sym: 'GBP/USD', price: '1.2654', chg: '+0.08%', up: true },
+  { sym: 'XAU/USD', price: '2341.85', chg: '+1.42%', up: true },
+  { sym: 'BTC/USD', price: '67,420', chg: '-0.83%', up: false },
+  { sym: 'ETH/USD', price: '3,521', chg: '+2.14%', up: true },
+  { sym: 'NAS100', price: '18,342', chg: '+0.55%', up: true },
+  { sym: 'USD/JPY', price: '154.23', chg: '-0.21%', up: false },
+  { sym: 'OIL/USD', price: '82.47', chg: '+0.37%', up: true },
+  { sym: 'SOL/USD', price: '148.92', chg: '+3.21%', up: true },
+  { sym: 'AUD/USD', price: '0.6582', chg: '-0.09%', up: false },
+];
+
+const ticker = document.getElementById('ticker');
+const renderItems = () => {
+  let html = '';
+  [...tickerData, ...tickerData].forEach(d => {
+    html += `<div class="ticker-item">
+      <span class="sym">${d.sym}</span>
+      <span class="price">${d.price}</span>
+      <span class="chg ${d.up ? 'up' : 'down'}">${d.chg}</span>
+    </div>`;
+  });
+  ticker.innerHTML = html;
+};
+renderItems();
+
+// ── MAIN CHART ──
+function drawTradingChart() {
+  const c = document.getElementById('tradingChart');
+  if (!c) return;
+  c.width = c.offsetWidth * window.devicePixelRatio;
+  c.height = 280 * window.devicePixelRatio;
+  c.style.height = '280px';
+  const cx = c.getContext('2d');
+  cx.scale(window.devicePixelRatio, window.devicePixelRatio);
+  const W = c.offsetWidth, H = 280;
+
+  // generate candles
+  const candles = [];
+  let price = 2280;
+  for (let i = 0; i < 60; i++) {
+    const open = price;
+    const move = (Math.random() - 0.46) * 12;
+    const close = open + move;
+    const high = Math.max(open, close) + Math.random() * 6;
+    const low = Math.min(open, close) - Math.random() * 6;
+    candles.push({ open, close, high, low });
+    price = close;
+  }
+
+  const prices = candles.flatMap(c => [c.high, c.low]);
+  const minP = Math.min(...prices) - 10;
+  const maxP = Math.max(...prices) + 10;
+  const toY = v => H - 40 - ((v - minP) / (maxP - minP)) * (H - 60);
+
+  const candleW = (W - 60) / candles.length;
+
+  // Grid lines
+  cx.strokeStyle = 'rgba(26,110,255,0.1)';
+  cx.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) {
+    const y = 20 + (i * (H - 60)) / 4;
+    cx.beginPath(); cx.moveTo(60, y); cx.lineTo(W, y); cx.stroke();
+    const val = maxP - (i * (maxP - minP)) / 4;
+    cx.fillStyle = '#6A7A99';
+    cx.font = '10px Inter';
+    cx.textAlign = 'right';
+    cx.fillText(val.toFixed(0), 52, y + 4);
+  }
+
+  // Draw area under closing line
+  const closePoints = candles.map((c, i) => ({ x: 60 + i * candleW + candleW / 2, y: toY(c.close) }));
+  const grad = cx.createLinearGradient(0, 0, 0, H);
+  grad.addColorStop(0, 'rgba(0,229,155,0.2)');
+  grad.addColorStop(1, 'rgba(0,229,155,0)');
+  cx.beginPath();
+  cx.moveTo(closePoints[0].x, H - 40);
+  closePoints.forEach(p => cx.lineTo(p.x, p.y));
+  cx.lineTo(closePoints[closePoints.length - 1].x, H - 40);
+  cx.closePath();
+  cx.fillStyle = grad;
+  cx.fill();
+
+  // Draw candles
+  candles.forEach((candle, i) => {
+    const x = 60 + i * candleW;
+    const up = candle.close >= candle.open;
+    const color = up ? '#00E59B' : '#FF4D6A';
+    const cW = Math.max(candleW * 0.6, 2);
+    const cx_ = x + candleW / 2;
+
+    cx.strokeStyle = color;
+    cx.lineWidth = 1.5;
+    cx.beginPath();
+    cx.moveTo(cx_, toY(candle.high));
+    cx.lineTo(cx_, toY(candle.low));
+    cx.stroke();
+
+    cx.fillStyle = color;
+    const top = toY(Math.max(candle.open, candle.close));
+    const bot = toY(Math.min(candle.open, candle.close));
+    const bodyH = Math.max(bot - top, 1);
+    cx.fillRect(cx_ - cW / 2, top, cW, bodyH);
+  });
+
+  // Close line
+  cx.strokeStyle = '#00E59B';
+  cx.lineWidth = 2;
+  cx.setLineDash([]);
+  cx.beginPath();
+  closePoints.forEach((p, i) => i === 0 ? cx.moveTo(p.x, p.y) : cx.lineTo(p.x, p.y));
+  cx.stroke();
+}
+
+// ── MINI CHART ──
+function drawMiniChart() {
+  const c = document.getElementById('miniChart');
+  if (!c) return;
+  c.width = c.offsetWidth * window.devicePixelRatio;
+  c.height = 180 * window.devicePixelRatio;
+  c.style.height = '180px';
+  const cx = c.getContext('2d');
+  cx.scale(window.devicePixelRatio, window.devicePixelRatio);
+  const W = c.offsetWidth, H = 180;
+
+  const pts = [];
+  let v = 50;
+  for (let i = 0; i < 40; i++) {
+    v += (Math.random() - 0.38) * 8;
+    v = Math.max(10, Math.min(90, v));
+    pts.push(v);
+  }
+
+  const minV = Math.min(...pts), maxV = Math.max(...pts);
+  const toX = i => (i / (pts.length - 1)) * W;
+  const toY = v => H - 10 - ((v - minV) / (maxV - minV + 1)) * (H - 20);
+
+  const grad = cx.createLinearGradient(0, 0, 0, H);
+  grad.addColorStop(0, 'rgba(0,229,155,0.25)');
+  grad.addColorStop(1, 'rgba(0,229,155,0)');
+
+  cx.beginPath();
+  cx.moveTo(toX(0), H);
+  pts.forEach((v, i) => cx.lineTo(toX(i), toY(v)));
+  cx.lineTo(toX(pts.length - 1), H);
+  cx.closePath();
+  cx.fillStyle = grad;
+  cx.fill();
+
+  cx.strokeStyle = '#00E59B';
+  cx.lineWidth = 2.5;
+  cx.beginPath();
+  pts.forEach((v, i) => i === 0 ? cx.moveTo(toX(i), toY(v)) : cx.lineTo(toX(i), toY(v)));
+  cx.stroke();
+}
+
+// ── CHART TAB ──
+function setTab(el, t) {
+  document.querySelectorAll('.chart-tab').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  drawTradingChart();
+}
+
+// ── LIVE PRICE ──
+function animatePrice() {
+  const el = document.getElementById('livePrice');
+  let base = 2341.85;
+  setInterval(() => {
+    base += (Math.random() - 0.5) * 0.6;
+    el.textContent = base.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }, 1800);
+}
+
+// ── SCROLL REVEAL ──
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+revealEls.forEach(el => observer.observe(el));
+
+// ── COUNTER ANIMATION ──
+function animateCounters() {
+  document.querySelectorAll('.stat-num[data-target]').forEach(el => {
+    const target = +el.dataset.target;
+    const suffix = el.dataset.suffix || '';
+    const obs = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) {
+        let current = 0;
+        const step = target / 60;
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) { current = target; clearInterval(timer); }
+          el.textContent = Math.floor(current).toLocaleString() + suffix;
+        }, 20);
+        obs.disconnect();
+      }
+    });
+    obs.observe(el);
+  });
+}
+
+// ── INIT ──
+window.addEventListener('load', () => {
+  drawTradingChart();
+  drawMiniChart();
+  animatePrice();
+  animateCounters();
+});
+
+window.addEventListener('resize', () => {
+  drawTradingChart();
+  drawMiniChart();
+});
+</script>
+</body>
+</html>
